@@ -1,0 +1,26 @@
+plugins {
+    id 'java-library'  // api 传递依赖给下游模块
+}
+
+dependencies {
+    // Spring Boot Web（api：下游模块都需要 @RestController 等）
+    api 'org.springframework.boot:spring-boot-starter-web'
+
+    // MyBatis-Plus + MySQL（api：下游需要 BaseMapper, @TableName 等）
+    api "com.baomidou:mybatis-plus-spring-boot3-starter:3.5.5"
+    api "com.mysql:mysql-connector-j"
+
+    // rabbitMQ配置
+    api 'org.springframework.boot:spring-boot-starter-amqp'
+    // Redis + 连接池（api：下游需要 RedisTemplate）
+    api 'org.springframework.boot:spring-boot-starter-data-redis'
+    api "org.apache.commons:commons-pool2"
+
+    // JWT（api：下游拦截器需要；impl/jackson 仅 runtime）
+    api "io.jsonwebtoken:jjwt-api:0.12.5"
+    runtimeOnly "io.jsonwebtoken:jjwt-impl:0.12.5"
+    runtimeOnly "io.jsonwebtoken:jjwt-jackson:0.12.5"
+
+    // BCrypt（api：auth 模块需要 PasswordEncoder）
+    api 'org.springframework.security:spring-security-crypto'
+}

@@ -1,0 +1,17 @@
+springBoot {
+    mainClass = 'org.clinic.ClinicApplication'
+}
+
+bootJar {
+    enabled = true
+}
+jar {
+    enabled = false
+}
+
+dependencies {
+    implementation project(':clinic-common')
+    implementation project(':clinic-auth')
+    implementation project(':clinic-core')
+    implementation project(':clinic-pharmacy')
+}

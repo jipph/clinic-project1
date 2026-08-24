@@ -1,0 +1,7 @@
+rootProject.name = 'clinic-project1'
+
+include 'clinic-common'
+include 'clinic-auth'
+include 'clinic-core'
+include 'clinic-pharmacy'
+include 'clinic-web'

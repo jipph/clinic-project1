@@ -1,0 +1,49 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.6' apply false
+}
+
+allprojects {
+    group = 'org.clinic'
+    version = '1.0-SNAPSHOT'
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+// ==================== 所有子模块共用配置 ====================
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'org.springframework.boot'
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    dependencies {
+        // Spring Boot BOM — 管理所有 Boot 依赖版本
+        implementation platform("org.springframework.boot:spring-boot-dependencies:3.3.6")
+
+        // Lombok（全模块共用，BOM 不管理 lombok，需显式版本）
+        compileOnly 'org.projectlombok:lombok:1.18.34'
+        annotationProcessor 'org.projectlombok:lombok:1.18.34'
+
+        // 测试
+        testImplementation 'org.springframework.boot:spring-boot-starter-test'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+
+    // 默认作为库模块：生成普通 jar，不生成 bootJar
+    bootJar {
+        enabled = false
+    }
+    jar {
+        enabled = true
+    }
+
+    tasks.named('test') {
+        useJUnitPlatform()
+    }
+}

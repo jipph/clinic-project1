@@ -1,0 +1,5 @@
+dependencies {
+    implementation project(':clinic-common')
+    implementation project(':clinic-core')   // 药房读处方
+    implementation project(':clinic-auth')   // 药房读医生姓名（user 表）
+}
